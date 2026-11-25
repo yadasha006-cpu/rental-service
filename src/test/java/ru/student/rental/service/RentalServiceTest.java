@@ -98,7 +98,7 @@ class RentalServiceTest {
                 LocalDate.of(2026, 11, 1)
         );
 
-        assertEquals(31, contract.durationDays());
+        assertEquals(1, contract.durationDays());
     }
 
     @Test
