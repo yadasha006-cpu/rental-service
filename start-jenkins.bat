@@ -7,5 +7,5 @@ echo Jenkins: http://localhost:8080
 echo Zakroyte eto okno, kogda Jenkins bolshe ne nuzhen.
 echo.
 
-java -Djenkins.install.runSetupWizard=false -jar "C:\Users\user\AppData\Local\jenkins\jenkins.war" --httpPort=8080
+java -Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true -jar "C:\Users\user\AppData\Local\jenkins\jenkins.war" --httpPort=8080
 pause
