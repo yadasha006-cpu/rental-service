@@ -1,6 +1,7 @@
 package ru.student.rental.model;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 
 /**
@@ -26,6 +27,13 @@ public record RentalContract(
         if (!startDate.isBefore(endDate)) {
             throw new IllegalArgumentException("Дата начала должна быть раньше даты окончания");
         }
+    }
+
+    /**
+     * Число суток аренды. Дата окончания в период не входит.
+     */
+    public long durationDays() {
+        return ChronoUnit.DAYS.between(startDate, endDate);
     }
 
     /**

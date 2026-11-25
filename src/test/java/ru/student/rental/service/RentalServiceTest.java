@@ -89,6 +89,19 @@ class RentalServiceTest {
     }
 
     @Test
+    @DisplayName("Длительность договора считается в днях")
+    void reportsRentalDurationInDays() {
+        RentalContract contract = contract(
+                1,
+                firstTenant,
+                LocalDate.of(2026, 10, 1),
+                LocalDate.of(2026, 11, 1)
+        );
+
+        assertEquals(31, contract.durationDays());
+    }
+
+    @Test
     @DisplayName("Аренда со дня окончания предыдущего договора разрешена")
     void allowsAdjacentRentalPeriod() {
         rentalService.createContract(contract(
